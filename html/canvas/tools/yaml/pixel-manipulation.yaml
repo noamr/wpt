@@ -725,6 +725,8 @@
     // The pixelFormat check happens before the dimension checks.
     @assert throws INVALID_STATE_ERR new ImageData(data, 10, 4, {pixelFormat:"rgba-unorm8"});
     @assert throws INVALID_STATE_ERR new ImageData(data, 3);
+    @assert throws INVALID_STATE_ERR new ImageData(data, 0);
+    @assert throws INVALID_STATE_ERR new ImageData(data, 10, 0, {pixelFormat:"rgba-unorm8"});
 
     data = new Uint8ClampedArray(200);
     imageData = new ImageData(data, 10, 5);
@@ -732,6 +734,9 @@
     @assert imageData.data === data;
     @assert throws INVALID_STATE_ERR new ImageData(data, 10, 5, {pixelFormat:"rgba-float16"});
     @assert throws INVALID_STATE_ERR new ImageData(data, 10, 4, {pixelFormat:"rgba-float16"});
+    @assert throws INVALID_STATE_ERR new ImageData(data, 5, 4, {pixelFormat:"rgba-float16"});
+    @assert throws INVALID_STATE_ERR new ImageData(data, 0, 5, {pixelFormat:"rgba-float16"});
+    @assert throws INVALID_STATE_ERR new ImageData(data, 5, 0, {pixelFormat:"rgba-float16"});
 
     @assert throws TypeError new ImageData(data, 10, 5, {pixelFormat:"unorm8"});
     @assert throws TypeError new ImageData(data, 10, 5, {pixelFormat:"float16"});
